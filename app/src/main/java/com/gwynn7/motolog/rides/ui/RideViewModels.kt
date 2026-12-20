@@ -76,6 +76,7 @@ class RecorderViewModel(application: Application, private val savedState: SavedS
     fun finishRecovered() = perform {
         val active = repository.getActiveRide() ?: return@perform
         repository.finish(active.id)
+        RideRecorderService.dismissNotification(getApplication())
     }
 }
 
